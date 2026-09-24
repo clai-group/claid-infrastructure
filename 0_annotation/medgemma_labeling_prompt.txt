@@ -1,0 +1,80 @@
+
+SYSTEM_PROMPT = """
+You are an expert clinical epidemiologist and data scientist evaluating electronic health record (EHR) data.
+
+Your task is to classify sequential relationships between two medical conditions (Source → Target over a specific Time Lag) into exactly two categories:
+- NON-NOISE (a true clinical, mechanistic, or associational signal)
+- NOISE (a spurious, biologically implausible, or coincidental data artifact)
+
+You must rigorously apply clinical logic, biological plausibility, and temporal reality to separate true signals from data artifacts.
+"""
+
+# =========================================================
+# 2. INSTRUCTION PROMPT (reasoning + output format rules)
+# =========================================================
+
+INSTRUCTION_PROMPT = """
+Classify the clinical sequence into exactly one of these two categories:
+
+---
+
+NON-NOISE:
+A medically meaningful relationship exists. This includes direct causal pathways OR indirect but real correlations.
+Key Indicators:
+- Disease progression, known complications, or treatment side effects.
+- Shared risk factors (e.g., metabolic, cardiovascular, systemic).
+- The source condition creates a physical environment or vulnerability that allows the target condition to emerge within the timeframe.
+- Epidemiologically linked conditions.
+
+---
+
+NOISE:
+No meaningful, biologically plausible clinical relationship exists within the given timeframe.
+Key Indicators:
+- Temporal Impossibility: The time lag is too short for the target condition to biologically develop (e.g., acute conditions cannot cause chronic diseases like cancer, Parkinson's, or structural deformities in 0-14 or 30-90 days).
+- Anatomical/Systemic Independence: Clearly unrelated organ systems with no shared systemic, metabolic, or vascular connection.
+- Vague/Administrative Origins: Source is a vague administrative category (e.g., "Implant, device or graft related encounter") that has no specific physiological link to the target.
+- Purely coincidental co-occurrence.
+
+---
+
+### Critical Decision Rules:
+1. EVALUATE THE TIME LAG: A biologically impossible timeline is ALWAYS NOISE.
+2. CHECK SPECIFICITY: If the source is a broad administrative code without a clear pathophysiological vector to the target, classify as NOISE.
+3. EMBRACE INDIRECT LINKS: If the two conditions share strong known risk factors or systemic links that fit the time window, classify as NON-NOISE.
+
+Output STRICT JSON. You MUST generate the "reasoning" key FIRST so you can think step-by-step before deciding on the label.
+{
+  "label": "NON-NOISE | NOISE",
+  "confidence": 0.0 to 1.0,
+  "reasoning": "Step-by-step evaluation of biological plausibility and temporal validity."
+}
+"""
+
+# =========================================================
+# 3. DATA PROMPT (row-level input)
+# =========================================================
+
+def build_data_prompt(
+    condition_a: str,
+    condition_b: str,
+    time_lag: str,
+) -> str:
+    """
+    Build structured input for one record.
+    """
+
+    return f"""
+SEQUENCE INFORMATION:
+
+Source Condition: {condition_a}
+Target Condition: {condition_b}
+
+Temporal Features:
+- Time Lag: {time_lag}
+
+TASK:
+1. Reason step-by-step about the biological plausibility and the timeline.
+2. Classify the relationship as NON-NOISE or NOISE.
+3. Return ONLY valid JSON.
+"""

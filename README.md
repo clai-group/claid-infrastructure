@@ -74,6 +74,9 @@ co-occurrence rather than progression and is drawn dashed throughout.
 ```
 claid-infrastructure/
 │
+├── 0_annotation/
+│   └── medgemma_labeling_prompt.txt
+│
 ├── 1_features/
 │   ├── feature_extraction_rf.py      
 │   └── feature_extraction_gnn.py
@@ -105,6 +108,15 @@ claid-infrastructure/
 │
 └── README.md
 ```
+
+### MedGemma annotation
+
+The exact prompt used to generate the silver-standard labels is provided at
+`0_annotation/medgemma_labeling_prompt.txt`.
+
+Label generation used a locally deployed MedGemma-7B model with a
+temperature of 0.0 and a maximum generation length of 4,800 tokens.
+The resulting labels are available at `data/labels_10k.csv`.
 
 
 ## Replication walkthrough
@@ -169,11 +181,6 @@ from it without any EHR access.
 python 1_features/feature_extraction_rf.py
 python 1_features/feature_extraction_gnn.py
 ```
-
-Note: the MedGemma labeling step requires a locally deployed
-MedGemma-7B instance. The 200-row human-annotated development set and
-the 10,000 silver-standard labels are deposited directly and do not need
-to be regenerated for replication.
 
 ---
 
