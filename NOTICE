@@ -1,0 +1,34 @@
+ClaiD and the Temporal Knowledge Base (TKB) pipeline
+Copyright (c) 2026 Mass General Brigham Incorporated
+
+Developed by the Clinical Augmented Intelligence (CLAI) Group,
+Massachusetts General Hospital and Mass General Brigham.
+
+LICENSE
+The code, data, and other materials in this repository are made available
+under the MGB Open Access License 1.0 (see the LICENSE file), solely for
+non-commercial, non-revenue-generating, academic purposes.
+
+Versions of this repository published before the adoption of the MGB Open
+Access License 1.0 were distributed under the MIT License; copies obtained
+under those earlier terms remain governed by them.
+
+DESIGNATED SHARING LOCATION (Section 4 of the License)
+Before you share or distribute modified Data or Materials, deliver a copy of
+your modifications to the Licensor by opening a pull request against:
+https://github.com/clai-group/claid-infrastructure
+
+COMMERCIAL USE
+Commercial or revenue-generating use requires a separate license from
+Mass General Brigham. Contact Mass General Brigham Innovation.
+
+THIRD-PARTY MATERIALS
+Some files in data/ are derived from third-party resources, including the
+Neale Lab UK Biobank LDSC genetic correlation results and the AHRQ Clinical
+Classifications Software Refined (CCSR). Those underlying resources remain
+subject to their original terms, which this License does not change.
+
+ATTRIBUTION
+If you use these materials in published work, please cite:
+Tian J, et al. A calibrated temporal reference map of disease progression.
+2026.

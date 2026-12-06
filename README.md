@@ -198,6 +198,21 @@ python 1_features/feature_extraction_gnn.py
 
 ---
 
+## License
+
+ClaiD and the TKB pipeline, including the code, deposited data, and
+explorer, are released under the
+[MGB Open Access License 1.0](LICENSE) for non-commercial,
+non-revenue-generating academic use. If you distribute modified versions,
+the license requires you to first share your modifications back by opening
+a pull request against this repository. Commercial use requires a separate
+license from Mass General Brigham. See [NOTICE](NOTICE) for attribution,
+third-party data, and contact details.
+
+Copyright © 2026 Mass General Brigham Incorporated.
+
+---
+
 ## Citation
 
 ```bibtex
