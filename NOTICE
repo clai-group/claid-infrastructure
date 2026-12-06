@@ -6,7 +6,7 @@ Massachusetts General Hospital and Mass General Brigham.
 
 LICENSE
 The code, data, and other materials in this repository are made available
-under the MGB Open Access License 1.0 (see the LICENSE file), solely for
+under the MGB Open Access License 1.0 (see LICENSE.md), solely for
 non-commercial, non-revenue-generating, academic purposes.
 
 Versions of this repository published before the adoption of the MGB Open
@@ -17,18 +17,59 @@ DESIGNATED SHARING LOCATION (Section 4 of the License)
 Before you share or distribute modified Data or Materials, deliver a copy of
 your modifications to the Licensor by opening a pull request against:
 https://github.com/clai-group/claid-infrastructure
+See CONTRIBUTING.md for the procedure and the representations that apply to
+each contribution.
 
 COMMERCIAL USE
 Commercial or revenue-generating use requires a separate license from
 Mass General Brigham. Contact Mass General Brigham Innovation.
 
+PATIENT DATA
+No patient-level data are included. The deposited files contain aggregate
+statistics (temporal correlations, p-values, model scores) derived from
+de-identified electronic health records. Patient-level EHR data are not
+shared. Derived feature files are available on request, subject to an MGB
+data use agreement.
+
 THIRD-PARTY MATERIALS
-Some files in data/ are derived from third-party resources, including the
-Neale Lab UK Biobank LDSC genetic correlation results and the AHRQ Clinical
-Classifications Software Refined (CCSR). Those underlying resources remain
-subject to their original terms, which this License does not change.
+The following resources were used to build files in data/. They remain
+subject to their original terms, which the MGB Open Access License 1.0 does
+not change. Please cite them when you use the corresponding files.
+
+1. UK Biobank genetic correlations (data/ukbb_rg_cleaned.csv,
+   data/ukbb_trait_icd10_mapping.csv, data/genetic_validation_check.csv,
+   rg columns of data/supplementary_data_1.csv)
+   Source: Neale Lab, UK Biobank heritability and genetic correlation
+   results (LD score regression), https://ukbb-rg.hail.is
+   Citation: Neale Lab. UK Biobank. http://www.nealelab.is/uk-biobank/
+   These results were derived from the UK Biobank Resource; we thank UK
+   Biobank and its participants.
+
+2. Clinical Classifications Software Refined (data/CCSR_PASC_ICD.csv)
+   Source: Agency for Healthcare Research and Quality (AHRQ), Healthcare
+   Cost and Utilization Project (HCUP).
+   Citation: Clinical Classifications Software Refined (CCSR) for
+   ICD-10-CM Diagnoses. Healthcare Cost and Utilization Project (HCUP).
+   Agency for Healthcare Research and Quality, Rockville, MD.
+   https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp
+   ICD-10-CM codes and descriptions are published by the CDC National
+   Center for Health Statistics.
+
+3. MedGemma-generated labels (data/labels_10k.csv; model-generated reasoning
+   columns of data/validation_dataset.csv; prompt in 0_annotation/)
+   These labels are outputs of MedGemma, a model released by Google under
+   the Health AI Developer Foundations Terms of Use
+   (https://developers.google.com/health-ai-developer-foundations/terms).
+   No MedGemma model weights are distributed here. The labels are
+   silver-standard research annotations, are provided as is, and are not
+   intended for diagnosis or treatment of patients.
 
 ATTRIBUTION
 If you use these materials in published work, please cite:
 Tian J, et al. A calibrated temporal reference map of disease progression.
 2026.
+
+CONTACT
+CLAI Group, Mass General Brigham: https://github.com/clai-group
+Licensing questions: Mass General Brigham Open Science Program Office,
+OpenScience@mgb.org
